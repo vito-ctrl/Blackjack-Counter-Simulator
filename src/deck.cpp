@@ -21,3 +21,9 @@ void Deck::shuffle(){
     std::mt19937 g(rd());
     std::shuffle(this->deck.begin(), this->deck.end(), g);
 }
+
+
+Card Deck::getOneCard(){
+    if(this->deck.empty()) throw std::runtime_error("deck is empty");
+    return this->deck.at(0);
+}

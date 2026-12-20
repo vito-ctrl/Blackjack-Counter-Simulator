@@ -19,6 +19,8 @@ int main(){
         cout << rankToString(d.getRank()) << "\n";
     }
 
+    cout << "the fist card after shuffling : " << suitToString(dd.getOneCard().getSuit()) << " " << rankToString(dd.getOneCard().getRank()) << "\n";
+
     int spades = 0;
     int clubs = 0;
     int hearts = 0;
