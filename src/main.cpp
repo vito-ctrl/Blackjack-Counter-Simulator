@@ -11,8 +11,9 @@ int main(){
     // cout << suitToString(card.getSuit()) << "\n";
     // cout << rankToString(card.getRank()) << "\n"; 
 
-    const Deck dd;
+    Deck dd;
 
+    dd.shuffle();
     for(const Card& d : dd.getDeck()){
         cout << suitToString(d.getSuit()) << " ";
         cout << rankToString(d.getRank()) << "\n";

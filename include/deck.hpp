@@ -9,4 +9,5 @@ class Deck {
         Deck();
         const std::vector<Card>& getDeck() const;
 
+        void shuffle();
 };
