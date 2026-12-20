@@ -15,11 +15,15 @@ enum Rank {
 };
 
 class Card {
-    public:
+    private:
         Suit suit;
         Rank rank;
-        
+    public:
         Card (Suit s, Rank r);
+        
+        Suit getSuit();
+        
+        Rank getRank();
 };
 
 std::string suitToString(Suit suit);

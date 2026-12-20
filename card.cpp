@@ -1,7 +1,18 @@
 #include "card.hpp"
 #include <string>
 
-Card::Card(Suit s, Rank r) : suit(s), rank(r){}
+Card::Card(Suit suit, Rank rank){
+    this->suit = suit;
+    this->rank = rank;
+}
+
+Suit Card::getSuit(){
+    return this->suit;
+}
+
+Rank Card::getRank(){
+    return this->rank;
+}
 
 std::string suitToString(Suit suit){
     switch(suit){
