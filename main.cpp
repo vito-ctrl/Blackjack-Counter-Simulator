@@ -4,13 +4,13 @@
 using namespace std;
 
 int main(){
-    Card card(HEART, THREE);
-
     cout << "21 black jack" << "\n";
-    
-    string s = suitToString(card.getSuit());
-    string r = rankToString(card.getRank());
 
-    cout << r << " ";
-    cout << s << "\n";
+    const Card card(Suit::HEART, Rank::A);
+
+    cout << suitToString(card.getSuit()) << "\n";
+    cout << rankToString(card.getRank()) << "\n";
+    
+    // cout << r << " ";
+    // cout << s << "\n";
 }

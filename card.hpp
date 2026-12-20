@@ -1,16 +1,16 @@
-#ifndef SUIT_HPP
-#define SUIT_HPP
+#ifndef CARD_HPP
+#define CARD_HPP
 
 #include <string>
 
-enum Suit {
+enum class Suit {
     SPADE,
     DIAMOND,
     HEART,
     CLUB
 };
 
-enum Rank {
+enum class Rank {
     TWO, THREE, FOUR, FIVE, SIX, SEVEN, EIGHT, NINE, TEN, J, Q, K, A 
 };
 
@@ -21,9 +21,9 @@ class Card {
     public:
         Card (Suit s, Rank r);
         
-        Suit getSuit();
-        
-        Rank getRank();
+        Suit getSuit() const;
+
+        Rank getRank() const;
 };
 
 std::string suitToString(Suit suit);

@@ -1,44 +1,41 @@
 #include "card.hpp"
 #include <string>
 
-Card::Card(Suit suit, Rank rank){
-    this->suit = suit;
-    this->rank = rank;
-}
+Card::Card(Suit suit, Rank rank) : suit(suit), rank(rank){}
 
-Suit Card::getSuit(){
+Suit Card::getSuit() const {
     return this->suit;
 }
 
-Rank Card::getRank(){
+Rank Card::getRank() const {
     return this->rank;
 }
 
 std::string suitToString(Suit suit){
     switch(suit){
-        case SPADE : return "SPADE";
-        case DIAMOND : return "DIAMOND";
-        case HEART : return "HEART";
-        case CLUB : return "CLUB";
+        case Suit::SPADE : return "SPADE";
+        case Suit::DIAMOND : return "DIAMOND";
+        case Suit::HEART : return "HEART";
+        case Suit::CLUB : return "CLUB";
     }
     return "UNKNOWN";
 }
 
 std::string rankToString(Rank rank){
     switch(rank){
-        case TWO : return "TWO";
-        case THREE : return "THREE";
-        case FOUR : return "FOUR";
-        case FIVE : return "FIVE";
-        case SIX : return "SIX";
-        case SEVEN : return "SEVEN";
-        case EIGHT : return "EIGHT";
-        case NINE : return "NINE";
-        case TEN : return "TEN";
-        case J : return "J";
-        case Q : return "Q";
-        case K : return "K";
-        case A : return "A";
+        case Rank::TWO : return "TWO";
+        case Rank::THREE : return "THREE";
+        case Rank::FOUR : return "FOUR";
+        case Rank::FIVE : return "FIVE";
+        case Rank::SIX : return "SIX";
+        case Rank::SEVEN : return "SEVEN";
+        case Rank::EIGHT : return "EIGHT";
+        case Rank::NINE : return "NINE";
+        case Rank::TEN : return "TEN";
+        case Rank::J : return "J";
+        case Rank::Q : return "Q";
+        case Rank::K : return "K";
+        case Rank::A : return "A";
     }
     return "UNKNOWN";
 }
