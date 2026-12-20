@@ -3,9 +3,9 @@
 
 
 class Deck {
-    public:
+    private:
         std::vector<Card> deck;
-
+    public:
         Deck();
         const std::vector<Card>& getDeck() const;
 
