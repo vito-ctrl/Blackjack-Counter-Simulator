@@ -10,6 +10,6 @@ class Deck {
         const std::vector<Card>& getDeck() const;
 
         void shuffle();
-
+    
         Card getOneCard();
 };
