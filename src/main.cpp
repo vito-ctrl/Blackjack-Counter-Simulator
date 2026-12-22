@@ -3,28 +3,17 @@
 
 using namespace std;
 
-int main(){
-    cout << "21 black jack" << "\n";
 
-    // const Card card(Suit::HEART, Rank::A);
 
-    // cout << suitToString(card.getSuit()) << "\n";
-    // cout << rankToString(card.getRank()) << "\n"; 
-
-    Deck dd;
-
-    dd.shuffle();
-    for(const Card& d : dd.getDeck()){
-        cout << suitToString(d.getSuit()) << " ";
-        cout << rankToString(d.getRank()) << "\n";
-    }
-
+void getCard(Deck dd){
     Card currentCard = dd.getOneCard();
-    cout << "the fist card after shuffling : " << suitToString(
-        currentCard.getSuit()) << " " 
-        << rankToString(currentCard.getRank()
-    ) << "\n";
+        cout << "the fist card after shuffling : " << suitToString(
+            currentCard.getSuit()) << " " 
+            << rankToString(currentCard.getRank()
+        ) << "\n";    
+}
 
+void getSuitInfo(Deck dd){
     int spades = 0;
     int clubs = 0;
     int hearts = 0;
@@ -37,10 +26,60 @@ int main(){
         if(d.getSuit() == Suit::DIAMOND) dimonds++;
         // cout << rankToString(d.getRank()) << "\n";
     }
+
     cout << "spades : " << spades << "\n";
     cout << "clubs : " << clubs << "\n";
     cout << "hearts : " << hearts << "\n";
     cout << "dimonds : " << dimonds << "\n";
+}
 
+void getDeckSize(Deck dd){
     cout << "deck size : " << dd.getDeck().size() << "\n";
+}
+
+int main(){
+    cout << "21 black jack" << "\n";
+
+    Deck dd;
+
+    dd.shuffle();
+    for(const Card& d : dd.getDeck()){
+        cout << suitToString(d.getSuit()) << " ";
+        cout << rankToString(d.getRank()) << "\n";
+    }
+
+    int choice = 1;
+
+    while (choice != 5) {
+
+        std::cout << "\n===== BLACKJACK MENU =====\n";
+        std::cout << "2. Draw a card\n";
+        std::cout << "3. Show suit information\n";
+        std::cout << "4. Show deck size\n";
+        std::cout << "5. Exit\n";
+
+        std::cout << "Enter your choice: ";
+        std::cin >> choice;
+
+        switch (choice) {
+            case 2:
+                getCard(dd);
+                break;
+
+            case 3:
+                getSuitInfo(dd);
+                break;
+
+            case 4:
+                getDeckSize(dd);
+                break;
+
+            case 5:
+                std::cout << "Goodbye!\n";
+                break;
+
+            default:
+                std::cout << "Invalid choice!\n";
+        }
+    }
 }
