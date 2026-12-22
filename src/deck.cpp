@@ -26,8 +26,8 @@ void Deck::shuffle(){
 Card Deck::getOneCard(){
     if(this->deck.empty()) throw std::runtime_error("deck is empty");
     
-    Card card = deck.back();
+    Card card = this->deck.back();
 
-    deck.pop_back();
+    this->deck.pop_back();
     return card;
 }

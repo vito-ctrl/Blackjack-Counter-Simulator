@@ -5,7 +5,7 @@ using namespace std;
 
 
 
-void getCard(Deck dd){
+void getCard(Deck& dd){
     Card currentCard = dd.getOneCard();
         cout << "the fist card after shuffling : " << suitToString(
             currentCard.getSuit()) << " " 
@@ -13,18 +13,16 @@ void getCard(Deck dd){
         ) << "\n";    
 }
 
-void getSuitInfo(Deck dd){
+void getSuitInfo(Deck& dd){
     int spades = 0;
     int clubs = 0;
     int hearts = 0;
     int dimonds = 0;
     for(const Card& d : dd.getDeck()){
-        // cout << suitToString(d.getSuit()) << " ";
         if(d.getSuit() == Suit::SPADE) spades++;
         if(d.getSuit() == Suit::CLUB) clubs++;
         if(d.getSuit() == Suit::HEART) hearts++;
         if(d.getSuit() == Suit::DIAMOND) dimonds++;
-        // cout << rankToString(d.getRank()) << "\n";
     }
 
     cout << "spades : " << spades << "\n";
@@ -33,7 +31,7 @@ void getSuitInfo(Deck dd){
     cout << "dimonds : " << dimonds << "\n";
 }
 
-void getDeckSize(Deck dd){
+void getDeckSize(Deck& dd){
     cout << "deck size : " << dd.getDeck().size() << "\n";
 }
 
@@ -63,7 +61,8 @@ int main(){
 
         switch (choice) {
             case 2:
-                getCard(dd);
+                if (dd.getDeck().empty()) std::cout << "No cards left!\n";
+                else getCard(dd);
                 break;
 
             case 3:
