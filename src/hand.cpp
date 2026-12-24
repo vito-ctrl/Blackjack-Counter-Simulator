@@ -15,7 +15,7 @@ void Hand::displayHand(){
 int Hand::calculatHandValue(){
     int result = 0;
     for(Card c : this->hand){
-        int v = static_cast<int>(c.getRank());
+        int v = static_cast<int>(c.getRank()) + 2;
         if(c.getRank() == Rank::A){
             if(result < 11){
                 result += 11;
@@ -25,9 +25,11 @@ int Hand::calculatHandValue(){
         }else if(v >= 10){
             result += 10;
         }else{
-            result += v + 2;
+            result += v;
         }
     }
     return result;
 }
 
+// dealer : 15
+// player : 10 + 6 = 16

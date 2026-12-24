@@ -5,43 +5,10 @@
 using namespace std;
 
 
-
-void getCard(Deck& deck, Hand& hand){
-    hand.addCard(deck.getOneCard()); 
-    hand.addCard(deck.getOneCard()); 
-}
-
-void getSuitInfo(Deck& deck, Hand& hand){
-    int spades = 0;
-    int clubs = 0;
-    int hearts = 0;
-    int dimonds = 0;
-    for(const Card& d : deck.getDeck()){
-        // cout << suitToString(d.getSuit()) << " ";
-        if(d.getSuit() == Suit::SPADE) spades++;
-        if(d.getSuit() == Suit::CLUB) clubs++;
-        if(d.getSuit() == Suit::HEART) hearts++;
-        if(d.getSuit() == Suit::DIAMOND) dimonds++;
-        // cout << rankToString(d.getRank()) << "\n";
-    }
-
-    cout << "spades : " << spades << "\n";
-    cout << "clubs : " << clubs << "\n";
-    cout << "hearts : " << hearts << "\n";
-    cout << "dimonds : " << dimonds << "\n";
-
-    if(hand.calculatHandValue() < 21){
-        cout << "calculated value : " << hand.calculatHandValue();
-    }else {
-        cout << "u got busted :)";
-    }
-}
-
 void getDeckSize(Deck& deck){
     cout << "deck size : " << deck.getDeck().size() << "\n";
     // hand.displayHand();
 }
-
 
 void menu () {
     // initialize the deck
@@ -54,18 +21,24 @@ void menu () {
     Hand dealerHand;
     Hand playerHand;
 
-    getCard(deck, dealerHand);
+    // initial dealer hand with two cards;
+    dealerHand.addCard(deck.getOneCard()); 
+    dealerHand.addCard(deck.getOneCard());
 
-    getCard(deck, playerHand);
+    // initial player hand with two cards;
+    playerHand.addCard(deck.getOneCard());
+    playerHand.addCard(deck.getOneCard());
+
+    // getCard(deck, playerHand);
 
     int choice = 1;
 
     while (choice != 5) {
 
         std::cout << "\n===== BLACKJACK MENU =====\n";
-        std::cout << "2. dealer card\n";
-        std::cout << "3. player card\n";
-        std::cout << "4. Show deck size\n";
+        std::cout << "2. display dealera and player hands\n";
+        std::cout << "3. Hit\n";
+        std::cout << "4. Stand \n";
         std::cout << "5. Exit\n";
 
         std::cout << "Enter your choice: ";
@@ -73,17 +46,27 @@ void menu () {
 
         switch (choice) {
             case 2:
-                // if (deck.getDeck().empty()) std::cout << "No cards left!\n";
-                // else getCard(deck, hand);
+                cout << "-------- dealer hand --------- \n";
                 dealerHand.displayHand();
+
+                cout << "\n-------- player hand --------- \n";
+                playerHand.displayHand();
                 break;
                 
             case 3:
-                playerHand.displayHand();
+                playerHand.addCard(deck.getOneCard());
                 break;
 
             case 4:
-                getDeckSize(deck);
+                cout << "-------- dealer calculated hand --------- \n";
+                cout << "dealer : " << dealerHand.calculatHandValue() << "\n";
+
+                cout << "-------- player calculated hand --------- \n";
+                if(playerHand.calculatHandValue() < 21){
+                    cout << "player : " << playerHand.calculatHandValue();
+                }else {
+                    cout << "u got busted :)";
+                }
                 break;
 
             case 5:
@@ -116,3 +99,29 @@ int main(){
 //     currentCard.getSuit()) << " " 
 //     << rankToString(currentCard.getRank()
 // ) << "\n";       
+
+
+// chack in the deck is empty
+// if (deck.getDeck().empty()) std::cout << "No cards left!\n";
+
+
+// hand infos
+// void getSuitInfo(Deck& deck, Hand& hand){
+    // int spades = 0;
+    // int clubs = 0;
+    // int hearts = 0;
+    // int dimonds = 0;
+    // for(const Card& d : deck.getDeck()){
+    //     // cout << suitToString(d.getSuit()) << " ";
+    //     if(d.getSuit() == Suit::SPADE) spades++;
+    //     if(d.getSuit() == Suit::CLUB) clubs++;
+    //     if(d.getSuit() == Suit::HEART) hearts++;
+    //     if(d.getSuit() == Suit::DIAMOND) dimonds++;
+    //     // cout << rankToString(d.getRank()) << "\n";
+    // }
+
+    // cout << "spades : " << spades << "\n";
+    // cout << "clubs : " << clubs << "\n";
+    // cout << "hearts : " << hearts << "\n";
+    // cout << "dimonds : " << dimonds << "\n";
+// }
