@@ -6,18 +6,17 @@ using namespace std;
 
 
 
-void getCard(Deck& dd, Hand& hand){
-    Card currentCard = dd.getOneCard();
-
-    hand.addCard(currentCard); 
+void getCard(Deck& deck, Hand& hand){
+    hand.addCard(deck.getOneCard()); 
+    hand.addCard(deck.getOneCard()); 
 }
 
-void getSuitInfo(Deck& dd, Hand& hand){
+void getSuitInfo(Deck& deck, Hand& hand){
     int spades = 0;
     int clubs = 0;
     int hearts = 0;
     int dimonds = 0;
-    for(const Card& d : dd.getDeck()){
+    for(const Card& d : deck.getDeck()){
         // cout << suitToString(d.getSuit()) << " ";
         if(d.getSuit() == Suit::SPADE) spades++;
         if(d.getSuit() == Suit::CLUB) clubs++;
@@ -38,25 +37,34 @@ void getSuitInfo(Deck& dd, Hand& hand){
     }
 }
 
-void getDeckSize(Deck& dd, Hand& hand){
-    cout << "deck size : " << dd.getDeck().size() << "\n";
-    hand.displayHand();
+void getDeckSize(Deck& deck){
+    cout << "deck size : " << deck.getDeck().size() << "\n";
+    // hand.displayHand();
 }
 
 
 void menu () {
-    Deck dd;
-    Hand hand;
+    // initialize the deck
+    Deck deck;
 
-    dd.shuffle();
+    // shuffle the deck
+    deck.shuffle();
+    
+    
+    Hand dealerHand;
+    Hand playerHand;
+
+    getCard(deck, dealerHand);
+
+    getCard(deck, playerHand);
 
     int choice = 1;
 
     while (choice != 5) {
 
         std::cout << "\n===== BLACKJACK MENU =====\n";
-        std::cout << "2. Draw a card\n";
-        std::cout << "3. Show suit information\n";
+        std::cout << "2. dealer card\n";
+        std::cout << "3. player card\n";
         std::cout << "4. Show deck size\n";
         std::cout << "5. Exit\n";
 
@@ -65,16 +73,17 @@ void menu () {
 
         switch (choice) {
             case 2:
-                if (dd.getDeck().empty()) std::cout << "No cards left!\n";
-                else getCard(dd, hand);
+                // if (deck.getDeck().empty()) std::cout << "No cards left!\n";
+                // else getCard(deck, hand);
+                dealerHand.displayHand();
                 break;
                 
             case 3:
-                getSuitInfo(dd, hand);
+                playerHand.displayHand();
                 break;
 
             case 4:
-                getDeckSize(dd, hand);
+                getDeckSize(deck);
                 break;
 
             case 5:
@@ -95,7 +104,7 @@ int main(){
 
 // display the hole deck 
 
-// for(const Card& d : dd.getDeck()){
+// for(const Card& d : deck.getDeck()){
 //     cout << suitToString(d.getSuit()) << " ";
 //     cout << rankToString(d.getRank()) << "\n";
 // }

@@ -6,7 +6,7 @@ void Hand::addCard(Card card){
 }
 
 void Hand::displayHand(){
-    std::cout << "hand contant : ";
+    std::cout << "hand contant: ";
     for(Card h : this->hand){
         std::cout << suitToString(h.getSuit()) << " " << rankToString(h.getRank())<< " /";
     }
