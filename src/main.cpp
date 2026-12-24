@@ -9,14 +9,10 @@ using namespace std;
 void getCard(Deck& dd, Hand& hand){
     Card currentCard = dd.getOneCard();
 
-    hand.addCard(currentCard);
-    // cout << "the fist card after shuffling : " << suitToString(
-    //     currentCard.getSuit()) << " " 
-    //     << rankToString(currentCard.getRank()
-    // ) << "\n";    
+    hand.addCard(currentCard); 
 }
 
-void getSuitInfo(Deck& dd){
+void getSuitInfo(Deck& dd, Hand& hand){
     int spades = 0;
     int clubs = 0;
     int hearts = 0;
@@ -34,6 +30,12 @@ void getSuitInfo(Deck& dd){
     cout << "clubs : " << clubs << "\n";
     cout << "hearts : " << hearts << "\n";
     cout << "dimonds : " << dimonds << "\n";
+
+    if(hand.calculatHandValue() < 21){
+        cout << "calculated value : " << hand.calculatHandValue();
+    }else {
+        cout << "u got busted :)";
+    }
 }
 
 void getDeckSize(Deck& dd, Hand& hand){
@@ -41,17 +43,12 @@ void getDeckSize(Deck& dd, Hand& hand){
     hand.displayHand();
 }
 
-int main(){
-    cout << "21 black jack" << "\n";
 
+void menu () {
     Deck dd;
     Hand hand;
 
     dd.shuffle();
-    for(const Card& d : dd.getDeck()){
-        cout << suitToString(d.getSuit()) << " ";
-        cout << rankToString(d.getRank()) << "\n";
-    }
 
     int choice = 1;
 
@@ -73,13 +70,14 @@ int main(){
                 break;
                 
             case 3:
-                getSuitInfo(dd);
+                getSuitInfo(dd, hand);
                 break;
 
             case 4:
                 getDeckSize(dd, hand);
                 break;
-            case 6:
+
+            case 5:
                 std::cout << "Goodbye!\n";
                 break;
 
@@ -88,3 +86,24 @@ int main(){
         }
     }
 }
+
+int main(){
+    cout << "21 black jack" << "\n";
+    menu();
+}
+
+
+// display the hole deck 
+
+// for(const Card& d : dd.getDeck()){
+//     cout << suitToString(d.getSuit()) << " ";
+//     cout << rankToString(d.getRank()) << "\n";
+// }
+
+
+// getting the first card after shuffling 
+
+// cout << "the fist card after shuffling : " << suitToString(
+//     currentCard.getSuit()) << " " 
+//     << rankToString(currentCard.getRank()
+// ) << "\n";       

@@ -11,6 +11,8 @@ class Hand {
         void addCard(Card card);
     
         void displayHand();
+        
+        int calculatHandValue();
 };
 
 #endif
