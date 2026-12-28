@@ -31,5 +31,6 @@ int Hand::calculatHandValue(){
     return result;
 }
 
-// dealer : 15
-// player : 10 + 6 = 16
+void Hand::restartHand(){
+    while(!this->hand.empty()) this->hand.pop_back();
+}

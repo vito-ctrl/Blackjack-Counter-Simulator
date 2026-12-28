@@ -13,6 +13,8 @@ class Hand {
         void displayHand();
         
         int calculatHandValue();
+
+        void restartHand();
 };
 
 #endif

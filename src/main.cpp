@@ -33,13 +33,14 @@ void menu () {
 
     int choice = 1;
 
-    while (choice != 5) {
+    while (choice != 9) {
 
         std::cout << "\n===== BLACKJACK MENU =====\n";
         std::cout << "2. display dealera and player hands\n";
         std::cout << "3. Hit\n";
         std::cout << "4. Stand \n";
-        std::cout << "5. Exit\n";
+        std::cout << "5. start new round \n";
+        std::cout << "9. Exit\n";
 
         std::cout << "Enter your choice: ";
         std::cin >> choice;
@@ -68,8 +69,11 @@ void menu () {
                     cout << "u got busted :)";
                 }
                 break;
-
             case 5:
+                dealerHand.removeCard();
+                playerHand.removeCard();
+                break;
+            case 9:
                 std::cout << "Goodbye!\n";
                 break;
 
