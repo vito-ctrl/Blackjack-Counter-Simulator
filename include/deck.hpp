@@ -1,3 +1,6 @@
+#ifndef DECK_HPP
+#define DECK_HPP
+
 #include "card.hpp"
 #include <vector>
 
@@ -13,3 +16,5 @@ class Deck {
     
         Card getOneCard();
 };
+
+#endif

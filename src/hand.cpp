@@ -14,20 +14,24 @@ void Hand::displayHand(){
 
 int Hand::calculatHandValue(){
     int result = 0;
-    for(Card c : this->hand){
+    int aces = 0;
+    for(const Card& c : this->hand){
         int v = static_cast<int>(c.getRank()) + 2;
         if(c.getRank() == Rank::A){
-            if(result < 11){
-                result += 11;
-            }else{
-                result += 1;
-            }
+            result += 11;
+            aces++;
         }else if(v >= 10){
             result += 10;
         }else{
             result += v;
         }
     }
+
+    while (result > 21 && aces > 0) {
+        result -= 10;
+        aces--;
+    }
+    
     return result;
 }
 

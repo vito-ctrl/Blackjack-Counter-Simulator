@@ -1,8 +1,8 @@
 #ifndef BLACKJACK_HPP
 #define BLACKJACK_HPP
 
-#include "hand.hpp"
-#include "deck.hpp"
+#include <hand.hpp>
+#include <deck.hpp>
 
 class Blackjack {
     private:
@@ -13,6 +13,13 @@ class Blackjack {
         Blackjack();
 
         void startGame();
+
+        void dealInitialCards();
+        
+        void hit();
+
+        void displayHands();
+
         void dealerbehavior();
 };
 
